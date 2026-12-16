@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21130e">
+<title>Umman Pastanesi | Bir Tutam Mutluluk</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#f8f1e7;
+ --dark:#21130e;
+ --brown:#503022;
+ --gold:#c49358;
+ --cream:#fffaf2;
+ --muted:#917d6d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--dark);
+ font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+/* NAVIGATION */
+header{
+ position:absolute;top:0;left:0;width:100%;z-index:50;
+ padding:20px 7%;display:flex;align-items:center;
+ justify-content:space-between;color:white;
+ border-bottom:1px solid #ffffff24;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:60px;height:55px;object-fit:contain}
+.logo strong{
+ font-family:'Playfair Display';font-size:25px;
+ letter-spacing:1px;
+}
+.logo small{
+ display:block;font-size:8px;letter-spacing:4px;
+ color:#d9b68d;margin-top:3px;
+}
+nav{display:flex;align-items:center;gap:34px}
+nav a{font-size:11px;letter-spacing:1.5px;transition:.3s}
+nav a:hover{color:#e8bd83}
+.nav-cta{
+ padding:14px 23px;border:1px solid #d5ae7d;
+ border-radius:30px;
+}
+
+/* HERO */
+.hero{
+ min-height:790px;height:100vh;max-height:1000px;
+ background:#21130e;position:relative;overflow:hidden;
+ display:flex;align-items:center;color:white;
+}
+.hero-photo{
+ position:absolute;inset:0;
+ background:
+ linear-gradient(90deg,#21130ef2 0%,#21130eb8 39%,#21130e25 100%),
+ url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2200&q=90') center/cover;
+ animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{to{transform:scale(1.08)}}
+.hero-content{
+ position:relative;z-index:5;
+ margin-left:10%;max-width:670px;
+ animation:entrance 1.2s ease both;
+}
+@keyframes entrance{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+ color:#dfb67e;letter-spacing:5px;font-size:10px;
+ font-weight:700;
+}
+.hero h1{
+ font-family:'Playfair Display';font-weight:500;
+ font-size:clamp(55px,7.4vw,100px);
+ line-height:1.05;margin-top:28px;
+}
+.hero h1 em{color:#dcb17c;font-weight:500}
+.hero-desc{
+ max-width:430px;color:#e2d3c6;
+ line-height:2;font-size:14px;margin:25px 0 34px;
+}
+.gold-btn{
+ display:inline-flex;align-items:center;gap:25px;
+ padding:17px 24px;background:#d1a36c;color:#25160f;
+ font-size:10px;font-weight:800;letter-spacing:2px;
+ transition:.4s;
+}
+.gold-btn:hover{
+ background:#fff3df;transform:translateY(-5px);
+ box-shadow:0 15px 35px #0005;
+}
+.hero-meta{
+ position:absolute;bottom:35px;left:10%;z-index:5;
+ font-size:9px;letter-spacing:4px;color:#d5c0ad;
+}
+.hero-index{
+ position:absolute;bottom:32px;right:8%;
+ font-family:'Playfair Display';font-size:30px;
+ color:#e6c49d;z-index:5;
+}
+.hero-side{
+ position:absolute;right:8%;top:40%;z-index:4;
+ font-size:10px;letter-spacing:5px;
+ writing-mode:vertical-rl;color:#fff9;
+}
+
+/* STEAM */
+.steam-layer{
+ position:absolute;inset:0;pointer-events:none;
+ overflow:hidden;z-index:4;
+}
+.smoke{
+ position:absolute;bottom:-10px;
+ width:45px;height:190px;
+ border-radius:50%;
+ background:linear-gradient(transparent,#fff9, #ffffff20,transparent);
+ filter:blur(16px);
+ opacity:0;
+ animation:smoke 5s ease-in-out infinite;
+}
+.smoke:nth-child(1){left:20%;animation-delay:0s}
+.smoke:nth-child(2){left:32%;animation-delay:1.5s;height:230px}
+.smoke:nth-child(3){left:45%;animation-delay:2.8s}
+.smoke:nth-child(4){left:58%;animation-delay:.8s}
+@keyframes smoke{
+ 0%{transform:translate(0,30px) scale(.6) rotate(-10deg);opacity:0}
+ 25%{opacity:.35}
+ 65%{transform:translate(35px,-140px) scale(1.5) rotate(20deg);opacity:.2}
+ 100%{transform:translate(-25px,-280px) scale(2.1) rotate(-20deg);opacity:0}
+}
+
+/* FLOATING 3D DESSERT */
+.hero-dessert{
+ position:absolute;right:11%;top:25%;
+ width:280px;height:330px;z-index:3;
+ display:flex;align-items:center;justify-content:center;
+ perspective:900px;pointer-events:none;
+}
+.cake-3d{
+ width:220px;height:170px;position:relative;
+ transform-style:preserve-3d;
+ animation:cakeFloat 6s ease-in-out infinite;
+}
+.cake-top{
+ position:absolute;top:0;left:0;width:220px;height:65px;
+ border-radius:50%;
+ background:radial-gradient(ellipse at 35% 30%,#f5d9aa,#a75a32 70%);
+ border:5px solid #e4bd87;
+ box-shadow:0 0 40px #f0b56b30;
+}
+.cake-body{
+ position:absolute;top:30px;left:5px;width:210px;height:100px;
+ background:linear-gradient(90deg,#6e321c,#c47a44,#6e321c);
+ border-radius:10px 10px 30px 30px;
+ box-shadow:inset 0 10px 15px #f6c99c60,0 25px 30px #0008;
+}
+.cake-cream{
+ position:absolute;top:25px;left:0;width:220px;height:23px;
+ background:#fff0d8;border-radius:50%;
+ z-index:2;
+}
+.cake-cream:after{
+ content:'';position:absolute;left:35px;top:10px;
+ width:150px;height:30px;
+ background:#fff0d8;border-radius:50%;
+}
+.cherry{
+ position:absolute;top:-23px;left:100px;
+ width:24px;height:24px;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#ff9b7c,#9b1426 70%);
+ z-index:5;box-shadow:0 5px 10px #0006;
+}
+.cake-plate{
+ position:absolute;bottom:0;left:-20px;
+ width:260px;height:28px;border-radius:50%;
+ background:linear-gradient(#fff8e8,#c6a77f,#fff1d5);
+ box-shadow:0 15px 30px #0008;
+}
+@keyframes cakeFloat{
+ 0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(8deg)}
+ 50%{transform:translateY(-25px) rotateY(12deg) rotateX(-5deg)}
+}
+.hero-glow{
+ position:absolute;width:330px;height:330px;
+ background:#d99c5330;filter:blur(90px);
+ border-radius:50%;right:9%;top:25%;
+}
+
+/* TEMPERATURE */
+.heat-widget{
+ position:fixed;left:22px;bottom:22px;z-index:100;
+ display:flex;align-items:center;gap:13px;
+ padding:14px 17px;
+ background:#24150fea;color:white;
+ border:1px solid #d6a76d77;
+ border-radius:12px;backdrop-filter:blur(18px);
+ box-shadow:0 10px 35px #0003;
+ transition:.3s;
+}
+.heat-widget:hover{transform:translateY(-4px)}
+.heat-icon{
+ font-size:27px;color:#f3a451;
+ animation:heatPulse 1.5s infinite;
+}
+@keyframes heatPulse{
+ 50%{filter:drop-shadow(0 0 9px #ff8a35);transform:scale(1.13)}
+}
+.heat-info small{
+ display:block;font-size:8px;letter-spacing:2px;
+ color:#d8b38a;margin-bottom:3px;
+}
+.heat-number{
+ font-family:'Playfair Display';font-size:26px;
+}
+.heat-number span{font-family:'DM Sans';font-size:12px;color:#d7a46c}
+.heat-track{
+ width:115px;height:3px;background:#ffffff24;
+ margin-top:5px;border-radius:5px;overflow:hidden;
+}
+.heat-track i{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,#edc078,#ff4a19);
+ transition:width .15s;
+}
+
+/* MARQUEE */
+.marquee{
+ background:#b9824e;color:white;
+ padding:18px 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-track{
+ display:inline-block;animation:marquee 28s linear infinite;
+ font-family:'Playfair Display';font-size:17px;
+ letter-spacing:3px;
+}
+.marquee-track span{margin:0 35px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* GENERAL SECTIONS */
+.section{padding:110px 8%}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading small{
+ font-size:10px;letter-spacing:4px;color:#a5794d;
+}
+.section-heading h2{
+ font-family:'Playfair Display';font-weight:500;
+ font-size:clamp(38px,5vw,57px);margin-top:16px;
+}
+.section-heading p{
+ color:var(--muted);font-size:13px;margin-top:15px;
+ line-height:1.8;
+}
+.reveal{
+ opacity:0;transform:translateY(35px);
+ transition:opacity .9s ease,transform .9s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* PRODUCTS */
+.product-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
+}
+.product-card{
+ background:#fffaf3;position:relative;
+ transition:.5s;box-shadow:0 15px 45px #51351c0c;
+}
+.product-card:hover{
+ transform:translateY(-12px);
+ box-shadow:0 25px 50px #51351c20;
+}
+.product-image{
+ height:360px;position:relative;overflow:hidden;
+}
+.product-image img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .9s;
+}
+.product-card:hover img{transform:scale(1.1)}
+.product-tag{
+ position:absolute;top:17px;left:17px;z-index:5;
+ background:#fff8ed;padding:9px 13px;
+ font-size:9px;letter-spacing:2px;
+}
+.product-details{padding:25px}
+.product-details h3{
+ font-family:'Playfair Display';font-size:25px;
+ font-weight:500;margin-bottom:10px;
+}
+.product-details p{
+ font-size:12px;color:#8c7869;line-height:1.8;
+}
+.product-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:20px;
+ border-top:1px solid #eee1d1;padding-top:16px;
+ font-size:10px;letter-spacing:1px;color:#aa7c4e;
+}
+
+/* STEAM ON FOOD */
+.food-steam{
+ position:absolute;bottom:0;left:15%;width:70%;
+ height:170px;z-index:4;pointer-events:none;
+}
+.food-steam i{
+ position:absolute;bottom:-30px;width:25px;height:130px;
+ border-radius:50%;
+ background:linear-gradient(transparent,#fff9,#fff3,transparent);
+ filter:blur(11px);
+ animation:foodSmoke 4s ease-in-out infinite;
+}
+.food-steam i:nth-child(1){left:15%;animation-delay:0s}
+.food-steam i:nth-child(2){left:40%;animation-delay:1.2s}
+.food-steam i:nth-child(3){left:65%;animation-delay:2.4s}
+.food-steam i:nth-child(4){left:80%;animation-delay:1.8s}
+@keyframes foodSmoke{
+ 0%{transform:translateY(20px) scale(.6);opacity:0}
+ 20%{opacity:.65}
+ 65%{transform:translate(20px,-90px) scale(1.6);opacity:.3}
+ 100%{transform:translate(-20px,-190px) scale(2);opacity:0}
+}
+
+/* STORY */
+.story{
+ display:grid;grid-template-columns:1fr 1fr;
+ background:#281910;color:white;min-height:590px;
+}
+.story-image{position:relative;overflow:hidden;min-height:500px}
+.story-image img{
+ width:100%;height:100%;position:absolute;inset:0;
+ object-fit:cover;transition:transform 1s;
+}
+.story-image:hover img{transform:scale(1.07)}
+.story-text{
+ padding:80px 12%;display:flex;
+ flex-direction:column;justify-content:center;
+}
+.story-text small{color:#d2a56e;letter-spacing:4px;font-size:10px}
+.story-text h2{
+ font-family:'Playfair Display';font-size:clamp(40px,5vw,59px);
+ font-weight:500;line-height:1.15;margin:23px 0;
+}
+.story-text h2 em{color:#d5a873}
+.story-text p{
+ font-size:13px;color:#d2c0b2;line-height:2.1;
+}
+.story-link{
+ display:inline-block;margin-top:30px;color:#e0b47d;
+ letter-spacing:2px;font-size:10px;
+}
+
+/* 3D EXPERIENCE */
+.experience{
+ background:#eadcc9;padding:100px 8%;
+ overflow:hidden;
+}
+.experience-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:50px;
+}
+.experience-copy small{
+ color:#a77b4b;letter-spacing:4px;font-size:10px;
+}
+.experience-copy h2{
+ font-family:'Playfair Display';font-size:clamp(40px,5vw,60px);
+ line-height:1.1;margin:20px 0;
+}
+.experience-copy p{
+ color:#806d5d;font-size:13px;line-height:2;
+ max-width:420px;
+}
+.experience-art{
+ min-height:390px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ perspective:1000px;
+}
+.donut-3d{
+ width:220px;height:220px;border-radius:50%;
+ background:radial-gradient(circle at center,#eadcc9 0 23%,transparent 24%),
+ radial-gradient(circle at 35% 25%,#ffdfa6,#bd652c 60%,#763a20);
+ box-shadow:inset -15px -20px 25px #57281390,
+ inset 10px 10px 20px #fff6,0 40px 40px #68412740;
+ transform-style:preserve-3d;
+ animation:donut 8s ease-in-out infinite;
+ position:relative;
+}
+.donut-3d:before{
+ content:'';position:absolute;inset:12px;
+ border-radius:50%;
+ border:18px solid #f4d3a1;
+ border-bottom-color:#c78243;
+ border-right-color:#a95027;
+ filter:drop-shadow(0 5px 5px #5a2b1c50);
+}
+.donut-3d:after{
+ content:'✦  ✧  ✦  ✧  ✦';
+ position:absolute;inset:30px;
+ display:flex;align-items:center;justify-content:center;
+ color:#fff1d2;font-size:16px;letter-spacing:9px;
+}
+@keyframes donut{
+ 0%,100%{transform:rotateX(55deg) rotateZ(-20deg) translateY(0)}
+ 50%{transform:rotateX(35deg) rotateZ(20deg) translateY(-25px)}
+}
+.orbit{
+ position:absolute;width:330px;height:330px;
+ border:1px solid #b58b5e77;border-radius:50%;
+ transform:rotateX(68deg) rotateZ(-20deg);
+}
+.orbit:after{
+ content:'✦';position:absolute;top:0;left:50%;
+ color:#b27c45;font-size:25px;
+}
+
+/* GALLERY */
+.gallery{
+ display:grid;grid-template-columns:1.3fr 1fr 1fr;
+ grid-template-rows:250px 250px;gap:12px;
+}
+.gallery-item{position:relative;overflow:hidden}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{
+ height:100%;width:100%;object-fit:cover;
+ transition:transform .8s;
+}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item:after{
+ content:'';position:absolute;inset:40% 0 0;
+ background:linear-gradient(transparent,#1e100cba);
+}
+.gallery-item span{
+ position:absolute;bottom:20px;left:20px;
+ z-index:3;color:white;
+ font-family:'Playfair Display';font-size:22px;
+}
+
+/* CTA */
+.cta{
+ text-align:center;padding:110px 20px;
+ background:linear-gradient(#21130edb,#21130edb),
+ url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1800&q=85') center/cover;
+ color:white;
+}
+.cta small{color:#d9ae79;letter-spacing:5px}
+.cta h2{
+ font-family:'Playfair Display';
+ font-size:clamp(40px,6vw,70px);margin:22px 0;
+ font-weight:500;
+}
+.cta p{color:#d7c8b9;font-size:13px;margin-bottom:30px}
+
+/* FOOTER */
+footer{background:#1c100b;color:#cbb9a7;padding:70px 8% 25px}
+.footer-grid{
+ display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;
+ padding-bottom:50px;
+}
+.footer-brand{
+ font-family:'Playfair Display';font-size:32px;color:white;
+}
+footer h4{font-size:11px;color:#d8ab75;letter-spacing:2px;margin-bottom:20px}
+footer p,footer a{font-size:12px;line-height:2.3;color:#cbb9a7}
+footer a:hover{color:white}
+.copyright{
+ border-top:1px solid #ffffff20;padding-top:23px;
+ display:flex;justify-content:space-between;
+ font-size:9px;letter-spacing:1px;color:#8f7c6b;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .hero-dessert{right:2%;transform:scale(.8)}
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ .story{grid-template-columns:1fr}
+ .story-image{min-height:400px}
+ .experience-grid{grid-template-columns:1fr}
+ .experience-art{min-height:350px}
+}
+@media(max-width:600px){
+ header{padding:13px 5%}
+ .logo img{width:43px;height:43px}
+ .logo strong{font-size:20px}
+ nav{gap:12px}
+ nav a{font-size:9px}
+ nav a:nth-child(2),nav a:nth-child(3){display:none}
+ .nav-cta{padding:10px}
+ .hero{min-height:750px}
+ .hero-photo{background-position:65% center}
+ .hero-content{margin:0 7%;max-width:90%}
+ .hero h1{font-size:58px}
+ .hero-desc{max-width:300px;font-size:12px}
+ .hero-dessert{right:-65px;top:43%;transform:scale(.62)}
+ .hero-side{right:4%;font-size:8px}
+ .hero-meta{left:7%;font-size:8px}
+ .section{padding:75px 6%}
+ .section-heading{margin-bottom:38px}
+ .product-grid{grid-template-columns:1fr;gap:22px}
+ .product-image{height:320px}
+ .story-text{padding:65px 8%}
+ .story-image{min-height:310px}
+ .experience{padding:75px 7%}
+ .experience-art{min-height:300px}
+ .donut-3d{transform:scale(.8)}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:250px 170px 170px;gap:8px}
+ .gallery-item:first-child{grid-column:span 2;grid-row:auto}
+ .gallery-item span{font-size:17px;left:12px}
+ .footer-grid{grid-template-columns:1fr;gap:28px}
+ .copyright{flex-direction:column;gap:12px}
+ .heat-widget{left:10px;bottom:10px;padding:9px 11px;gap:9px}
+ .heat-icon{font-size:22px}
+ .heat-info small{font-size:7px}
+ .heat-number{font-size:21px}
+ .heat-track{width:80px}
+ .cta{padding:80px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="#" class="logo">
+  <img src="https://share.google/aRhrTiFgYefHk3Vdc" alt="Umman">
+  <div><strong>UMMAN</strong><small>PASTANESİ</small></div>
+ </a>
+ <nav>
+  <a href="#anasayfa">ANASAYFA</a>
+  <a href="#lezzetler">LEZZETLER</a>
+  <a href="#hikayemiz">HİKAYEMİZ</a>
+  <a href="#iletisim" class="nav-cta">İLETİŞİM ↗</a>
+ </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="anasayfa">
+ <div class="hero-photo"></div>
+ <div class="hero-glow"></div>
+
+ <div class="hero-content">
+  <div class="kicker">✦ HER GÜN TAZE · HER GÜN MUTLULUK</div>
+  <h1>Hayatın<br>en <em>tatlı</em><br>hikâyesi.</h1>
+  <p class="hero-desc">
+   Fırından yükselen sıcaklığın, taze pastaların
+   ve unutulmaz lezzetlerin buluştuğu yer.
+   Umman'a hoş geldin.
+  </p>
+  <a href="#lezzetler" class="gold-btn">LEZZETLERİ KEŞFET <span>↗</span></a>
+ </div>
+
+ <div class="hero-dessert">
+  <div class="cake-3d">
+   <div class="cake-top"></div>
+   <div class="cake-body"></div>
+   <div class="cake-cream"></div>
+   <div class="cherry"></div>
+   <div class="cake-plate"></div>
+  </div>
+ </div>
+
+ <div class="steam-layer">
+  <div class="smoke"></div><div class="smoke"></div>
+  <div class="smoke"></div><div class="smoke"></div>
+ </div>
+ <div class="hero-side">MADE WITH LOVE · UMMAN</div>
+ <div class="hero-meta">FRESHLY BAKED · EST. UMMAN</div>
+ <div class="hero-index">01 — 04</div>
+</section>
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>✦ HER GÜN TAZE</span><span>✦ SEVGİYLE HAZIRLANIR</span>
+  <span>✦ UMMAN PASTANESİ</span><span>✦ TATLI ANLAR</span>
+  <span>✦ HER GÜN TAZE</span><span>✦ SEVGİYLE HAZIRLANIR</span>
+  <span>✦ UMMAN PASTANESİ</span><span>✦ TATLI ANLAR</span>
+ </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="lezzetler">
+ <div class="section-heading reveal">
+  <small>UMMAN'IN LEZZET DÜNYASI</small>
+  <h2>Bir lokma mutluluk.</h2>
+  <p>Her gün özenle hazırlanan, her lokmada hatırlanan lezzetler.</p>
+ </div>
+
+ <div class="product-grid">
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=90" alt="Çikolatalı pasta">
+    <div class="product-tag">UMMAN SELECTION</div>
+    <div class="food-steam"><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div class="product-details">
+    <h3>Çikolata Rüyası</h3>
+    <p>Yoğun çikolata katmanları ve özel pastacı dokunuşu.</p>
+    <div class="product-bottom"><span>ÖZEL PASTALAR</span><span>✦ 01</span></div>
+   </div>
+  </article>
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=90" alt="Tatlı">
+    <div class="product-tag">DAILY FRESH</div>
+    <div class="food-steam"><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div class="product-details">
+    <h3>Günün Tatlısı</h3>
+    <p>Günün her anına eşlik eden enfes tatlılar.</p>
+    <div class="product-bottom"><span>GELENEKSEL LEZZET</span><span>✦ 02</span></div>
+   </div>
+  </article>
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=90" alt="Kruvasan">
+    <div class="product-tag">FROM THE OVEN</div>
+    <div class="food-steam"><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div class="product-details">
+    <h3>Fırından Tazesi</h3>
+    <p>Altın renginde, çıtır çıtır ve sıcacık lezzetler.</p>
+    <div class="product-bottom"><span>FIRIN ÜRÜNLERİ</span><span>✦ 03</span></div>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="hikayemiz">
+ <div class="story-image">
+  <img src="https://images.unsplash.com/photo-1551024506-0uint?auto=format&fit=crop&w=1200&q=85" alt="Pastane lezzetleri">
+  <div class="steam-layer">
+   <div class="smoke"></div><div class="smoke"></div>
+   <div class="smoke"></div>
+  </div>
+ </div>
+ <div class="story-text reveal">
+  <small>UMMAN'IN HİKÂYESİ</small>
+  <h2>Lezzetin arkasında <em>bir tutku</em> var.</h2>
+  <p>
+   Her ürünün kendine ait bir hikâyesi olduğuna inanıyoruz.
+   Özenle hazırlanan lezzetlerimizle, günlük hayatın
+   en güzel anlarına küçük mutluluklar katıyoruz.
+  </p>
+  <a href="#iletisim" class="story-link">BİZİ TANIYIN ↗</a>
+ </div>
+</section>
+
+<!-- 3D EXPERIENCE -->
+<section class="experience">
+ <div class="experience-grid">
+  <div class="experience-copy r
